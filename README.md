@@ -41,3 +41,10 @@ sort with a secondary key of your own.
   `TypeError` if `text` is not a `str`.
 - `natural_sorted(iterable, *, reverse=False) -> list[str]` — return a new list of
   the input sorted naturally.  The input is not mutated.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
